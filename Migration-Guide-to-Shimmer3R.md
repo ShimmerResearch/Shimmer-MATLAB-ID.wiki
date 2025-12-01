@@ -90,6 +90,15 @@ shimmer.stop;
 device.startStreaming();
 device.stopStreaming();
 ```
+
+### Notes
+```
+while isempty(deviceHandler.obj.receiveData(comPort))
+    pause(0.1);
+end
+```
+The above can be used to wait for the device to startStreaming
+
 ## Reading Data
 ### Old API
 ```
@@ -129,7 +138,7 @@ shimmer.getpercentageofpacketsreceived(timeStamp)
 ```
 ### New API
 ```
-device.getPacketReceptionRateCurrent()
+device.getPacketReceptionRateOverall()
 ```
 
 ## Safe Disconnection
